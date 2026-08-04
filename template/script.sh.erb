@@ -1,0 +1,19 @@
+#!/bin/bash -l
+
+hostname
+echo "Hostname: $host"
+echo "Port: $port"
+
+module load vscode/1.130.0
+
+cd "${HOME}"
+
+code \
+  serve-web \
+  --host 0.0.0.0 \
+  --port $port \
+  --connection-token $password \
+  --disable-telemetry \
+  --accept-server-license-terms \
+  --server-base-path /rnode/$host/$port
+

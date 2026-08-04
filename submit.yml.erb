@@ -1,0 +1,12 @@
+---
+batch_connect:
+  template: "basic"
+
+  # Tried setting this globally in /etc/ood/config/clusters.d/mantis.yml v2: batch_connect: basic: but it didn't work
+  set_host: "host=$(hostname -f)"
+
+script:
+  qos: general 
+  native: [
+    "--mem=8gb",
+    ]
